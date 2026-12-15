@@ -1,9 +1,9 @@
 /* Service worker: guarda os arquivos do app para abrir rápido e funcionar sem internet.
    A previsão em si fica salva pelo app (localStorage), então aqui só cuidamos dos arquivos. */
-const VERSAO = 'ceu-aberto-v1';
+const VERSAO = 'ceu-aberto-v2';
 const ARQUIVOS = [
   './', 'index.html', 'css/style.css', 'js/icones.js', 'js/clima.js', 'js/ceu.js', 'js/app.js',
-  'img/icone.svg', 'manifest.webmanifest',
+  'img/icone.svg', 'img/icone-180.png', 'img/icone-192.png', 'img/icone-512.png', 'manifest.webmanifest',
 ];
 
 self.addEventListener('install', (e) => {

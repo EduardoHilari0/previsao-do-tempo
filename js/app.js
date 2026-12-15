@@ -34,7 +34,12 @@
   const escapar = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const converter = (c) => (estado.unidade === 'f' ? c * 9 / 5 + 32 : c);
   const graus = (c) => `${Math.round(converter(c))}°`;
-  const dataLocal = (iso) => new Date(iso.length === 10 ? `${iso}T00:00` : iso);
+  // Lê "AAAA-MM-DDTHH:MM" como horário local, montando a data à mão:
+  // alguns navegadores (Safari antigo) leem essa string como UTC e erram o horário.
+  const dataLocal = (iso) => {
+    const [a, m, d, h = 0, mi = 0] = iso.split(/[-T:]/).map(Number);
+    return new Date(a, m - 1, d, h, mi);
+  };
   const hora = (iso) => iso.slice(11, 16);
   const horaCurta = (iso) => `${Number(iso.slice(11, 13))}h`;
   const capitalizar = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -473,9 +478,9 @@
     campo.removeAttribute('aria-activedescendant');
   }
 
+  // Sigla do país num selo (bandeiras em emoji não aparecem no Windows).
   function bandeira(cod) {
-    if (!cod || cod.length !== 2) return '🌍';
-    return String.fromCodePoint(...[...cod.toUpperCase()].map((l) => 0x1F1E6 + l.charCodeAt(0) - 65));
+    return cod && cod.length === 2 ? escapar(cod.toUpperCase()) : '–';
   }
 
   function destacar(i) {

@@ -150,7 +150,8 @@
 
   window.addEventListener('resize', () => { redimensionar(); iniciar(); });
   document.addEventListener('visibilitychange', iniciar);
-  semMovimento.addEventListener?.('change', iniciar);
+  if (semMovimento.addEventListener) semMovimento.addEventListener('change', iniciar);
+  else if (semMovimento.addListener) semMovimento.addListener(iniciar); // Safari 13 e anteriores
   redimensionar();
   iniciar();
 

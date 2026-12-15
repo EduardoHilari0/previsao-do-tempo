@@ -18,6 +18,13 @@ Aplicativo web de previsão do tempo, em português, feito com **HTML, CSS e Jav
 
 Atalhos: `/` buscar · `L` minha localização · `U` trocar °C/°F.
 
+## Funciona em qualquer sistema
+
+Roda no navegador, então funciona em **Windows, macOS, Linux, Android e iPhone/iPad**, no Chrome, Edge, Firefox, Safari e Opera.
+
+- **Instalar como app:** no Android/Chrome/Edge, menu → *Instalar app*. No iPhone/iPad (Safari), botão Compartilhar → *Adicionar à Tela de Início*. No computador, ícone de instalar na barra de endereço.
+- Ícones PNG para iPhone e Android, telas com "notch", datas lidas do mesmo jeito em todos os navegadores e sem depender de emojis de bandeira (que não aparecem no Windows).
+
 ## Como abrir
 
 Basta abrir o `index.html` no navegador. Para a localização e o modo offline funcionarem 100%, sirva a pasta por HTTP:
